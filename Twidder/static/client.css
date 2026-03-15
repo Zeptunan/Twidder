@@ -1,0 +1,144 @@
+/* General styling  */
+/* ================================= */
+body {
+    background-color: #5DADE2;
+}
+
+/* Layout & Containers   */
+/* ================================= */
+.main-container {
+    display: grid;
+    grid-template-columns: 340px 250px;
+    grid-template-rows: 400px;
+    gap: 10px;
+    width: 600px; /* Note: 340 + 10 + 250 = 600 */
+    margin: 100px auto 0; /* adds top margin and centers horizontally */
+}
+
+.login-signup-container {
+    display: grid;
+    grid-template-rows: 1fr 2fr; /* Login gets 1/3, signup gets 2/3 */
+    gap: 10px;
+}
+
+.login-signup-container > div {
+    background-color: white;
+    border: 3px solid black;
+    display: grid;
+    place-items: center;
+}
+
+.logo-andslogan-container img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    box-sizing: border-box;
+    grid-row: 1 / 2; /* Spans the full height of the grid */
+    border: 3px solid black;
+}
+
+/* Forms & Components    */
+/* ================================= */
+
+/* Form grid layout for login and signup */
+.login-box form,
+.signup-box form {
+    display: grid;
+    gap: 8px;
+}
+
+/* Add space above the first entry row in the signup box */
+.login-box form .form-row:first-child {
+    margin-top: 10px;
+}
+
+/* Pair label and input on a row, align input boxes */
+.login-box form .form-row,
+.signup-box form .form-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Left-align labels, fixed width for input alignment */
+.login-box form .form-row label{
+    justify-self: start;
+    width: 100px;
+    text-align: left;
+}
+
+.login-signup-container {
+    display: grid;
+    grid-template-rows: 1fr 2fr; /* Login gets 1/3, signup gets 2/3 */
+    gap: 10px;
+}
+
+.login-signup-container > div {
+    background-color: white;
+    border: 3px solid black;
+    display: grid;
+    place-items: center;
+}
+
+/* Make buttons and selects only as wide as their content and align right */
+.login-box form input[type="submit"],
+.signup-box form input[type="submit"],
+.signup-box form select {
+    width: auto;
+    justify-self: end;
+}
+
+.tablink {
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.tablink.active {
+    font-weight: bold;
+    border-bottom: 2px solid black;
+}
+
+.signout {
+    position: absolute; 
+    right: 5px; 
+    bottom: 5px;  
+    padding: 10px; 
+    border: none;
+    cursor: pointer;
+}
+
+#account {
+    position: relative; 
+}
+
+.error {
+    color: red; 
+    font-size: 12px; 
+    text-align: left; 
+}
+
+.tabcontent #post_message {
+    border: 1px solid #000;
+}
+
+.submit_button {
+    border: 1px solid #000;
+}
+
+#message_wall {
+    background-color: white;
+    width: 300px; 
+    height: 300px; 
+    overflow-wrap: break-word;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    border: 1px solid #000; 
+    /* margin: 0 auto; */
+}
+
+#post_message {
+    width: 300px;
+    box-sizing: border-box;
+}

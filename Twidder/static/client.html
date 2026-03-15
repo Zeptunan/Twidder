@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Twidder</title>
+  <link href="/static/client.css" type="text/css" rel="stylesheet">
+  <script src="/static/client.js"></script>
+  <script type="text/view" id="welcomeview">
+  <div class="main-container">
+    <div class="logo-andslogan-container">
+      <img src="/static/wimage.png" alt="Welcome Image">
+    </div>
+
+    <div class="login-signup-container">
+      <div class="login-box">
+        <form onsubmit="authenticateSignin(); return false;">
+          <div class="form-row">
+            <label for="login_name">Email:</label>
+            <input type="email" id="login_name" name="login_name" required>
+          </div>
+          <div class="form-row">
+            <label for="login_password">Password:</label>
+            <input type="password" id="login_password" name="login_password" required>
+          </div>
+          <div id="login_error" class="error"></div>
+          <input type="submit" value="Login">
+        </form>
+      </div>
+
+      <div class="signup-box">
+        <h2>Signup here</h2>
+        <form onsubmit="authenticateSignup(); return false;">
+          <div class="form-row">
+            <label for="signup_firstname">First Name:</label>
+            <input type="text" id="signup_firstname" name="signup_firstname" required>
+          </div>
+          <div class="form-row">
+            <label for="signup_lastname">Last Name:</label>
+            <input type="text" id="signup_lastname" name="signup_lastname" required>
+          </div>
+          <div class="form-row">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select your gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="signup_city">City:</label>
+            <input type="text" id="signup_city" name="signup_city" required>
+          </div>
+          <div class="form-row">
+            <label for="signup_country">Country:</label>
+            <input type="text" id="signup_country" name="signup_country" required>
+          </div>
+          <div class="form-row">
+            <label for="signup_username">Email:</label>
+            <input type="email" id="signup_username" name="signup_username" required>
+          </div>
+          <div class="form-row">
+            <label for="signup_password">Password:</label>
+            <input type="password" id="signup_password" name="signup_password" required>
+          </div>
+          <div class="form-row">
+            <label for="signup_password_repeat">Repeat Password:</label>
+            <input type="password" id="signup_password_repeat" name="signup_password_repeat" required>
+          </div>
+          <div id="authenticate_error" class="error"></div>
+          <input type="submit" value="Sign Up">
+        </form>
+      </div>
+    </div>
+  </div>
+  </script>
+  <script type="text/view" id="profileview">
+    <div class="tab">
+      <button class="tablink active" onclick="showTab('home', this)">Home</button>
+      <button class="tablink" onclick="showTab('browse', this)">Browse</button>
+      <button class="tablink" onclick="showTab('account', this)">Account</button>
+    </div>
+
+
+    <div id="home" class="tabcontent">
+      <h2 id="welcome-text"></h2>
+      <button class="submit_button" onclick="displayWall()" style="display: block; margin-bottom: 8px;">Update wall</button>
+      <div id="message_wall" style="margin-bottom: 8px; width: 300px;"></div>
+      <textarea id="post_message" rows="4" cols="40" style="display: block; margin-bottom: 8px;"></textarea>
+      <div id="post_error" class="error"></div>
+      <button class="submit_button" onclick="postUserMessage()" style="display: block;">Post</button>
+    </div>
+
+
+    <div id="browse" class="tabcontent" style="display:none">
+      <h2>Browse</h2>
+      <div style="margin-bottom: 16px;">
+        <input type="email" id="browse_email" placeholder="Enter user email to search" style="width: 250px; padding: 8px; margin-right: 8px;">
+        <button class="submit_button" onclick="searchUserByEmail()">Search</button>
+        <div id="browse_error" class="error"></div>
+      </div>
+      <div id="browse_result"></div>
+    </div>
+
+
+    <div id="account" class="tabcontent" style="display:none">
+      <div class="account-content">
+
+      </div>
+      <button class="change-password" onclick="changePasswordView()">Change password</button>
+      <button class="signout" onclick="signOut()">SignOut</button>
+    </div>
+  </script>
+  <script type="text/view" id="changepasswordview">
+    <div class="form-row">
+      <label for="old_password">Old password:</label>
+      <input type="password" id="old_password" name="old_password" required>
+    </div>
+    <div class="form-row">
+      <label for="new_password">New password:</label>
+      <input type="password" id="new_password" name="new_password" required>
+    </div>
+    <div class="form-row">
+      <label for="new_password_repeat"> Repeat new password:</label>
+      <input type="password" id="new_password_repeat" name="new_password_repeat" required>
+    </div>
+    <div id="password_error" class="error"></div>
+    <button class="change-password" onclick="changePassword()">Change password</button>
+    <button onclick="closeChangePasswordView()">Back</button>
+  </script>
+  <script type="text/view" id="browseduserview">
+    <div id="browsed_user_info"></div>
+    <button onclick="displayBrowsedUserWall()">Update wall</button>
+    <div id="browsed_message_wall" style="background-color: white; width: 300px; height: 300px; overflow-wrap: break-word; overflow-y: auto; overflow-x: hidden; border: 1px solid #000;"></div>
+    <textarea id="post_browsed_message" rows="4" cols="40" style="width: 300px;"></textarea>
+    <div id="browsed_post_error" class="error"></div>
+    <button onclick="postMessageToBrowsedUser()">Post</button>
+  </script>
+</head>
+
+<body>
+
+</body>
+
+</html>
